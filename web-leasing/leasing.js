@@ -31,14 +31,14 @@
         incluido: Boolean(plan?.included.includes(id))
       }));
       const implementation = lines.reduce((sum, item) => sum + (item.incluido ? 0 : item.price), 0);
-      return { plan, lines, implementation, first: plan ? plan.monthly + (plan.hostingMonthly ?? 0) + implementation : null,
+      return { plan, lines, implementation, first: plan ? plan.monthly + implementation : null,
         monthly: plan ? plan.monthly + (plan.hostingMonthly ?? 0) : null };
     }
 
     function rows(quote) {
       return [
         ['Suscripción mensual del sitio', quote.plan ? money(quote.plan.monthly) : 'Por definir'],
-        ['Alojamiento mensual', quote.plan?.hostingMonthly != null ? money(quote.plan.hostingMonthly) : 'Por confirmar y desglosar en la propuesta'],
+        ['Alojamiento básico · primer mes incluido; posterior mensual', quote.plan?.hostingMonthly != null ? money(quote.plan.hostingMonthly) : 'Por confirmar y desglosar en la propuesta'],
         ['Implementación única de módulos', money(quote.implementation)],
         ['Servicios Cloud adicionales', quote.lines.some(item => ['publisher', 'monitor', 'inventory'].includes(item.id)) ? 'Requiere cotizar capacidad y servicios' : 'Según los requisitos del proyecto'],
         ['Dominio y licencias externas', 'Se cotizan por separado si aplican'],
@@ -127,20 +127,20 @@
       const fields = Object.fromEntries(new FormData(form));
       const quote = estimate(fields.plan, fields.tipo === 'mods' ? selected : []);
       const lines = [
-        'Fomo Effect · Solicitud: ' + type.selectedOptions[0].textContent,
+        'Rodrigo Cuahonte Agency · Solicitud: ' + type.selectedOptions[0].textContent,
         'Fecha: ' + new Date().toISOString(),
         'Estado: borrador preparado, pendiente de entrega',
         'Cliente: ' + fields.cliente, 'Correo: ' + fields.correo, 'Sitio: ' + fields.sitio,
         'Plan: ' + (quote.plan?.name ?? 'Por definir'),
         ...quote.lines.map(item => item.name + ': ' + (item.incluido ? 'incluido' : money(item.price)) + '. ' + item.extras),
         ...(fields.tipo === 'mods' || fields.tipo === 'leasing' ? rows(quote).map(([label, amount]) => label + ': ' + amount) : ['Servicios pendientes: cotización individual.']),
-        ...(!buyout.hidden ? ['Motivo: ' + fields.motivo, 'Fomo Cloud: ' + fields.cloud, 'Mantenimiento: ' + fields.mantenimiento, 'Migración: ' + fields.migracion] : []),
+        ...(!buyout.hidden ? ['Motivo: ' + fields.motivo, 'RC CLOUD: ' + fields.cloud, 'Mantenimiento: ' + fields.mantenimiento, 'Migración: ' + fields.migracion] : []),
         'Comentarios: ' + fields.comentarios
       ];
       const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }));
       const download = document.createElement('a');
       download.href = url;
-      download.download = 'solicitud-fomo-effect.txt';
+      download.download = 'solicitud-rodrigo-cuahonte-agency.txt';
       download.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       status.textContent = 'Solicitud preparada. Compártela por WhatsApp para entregarla.';

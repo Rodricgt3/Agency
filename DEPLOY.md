@@ -1,40 +1,35 @@
-# ASTRADALE: publicación desde GitHub Desktop
+# Publicar con GitHub Desktop y GitHub Pages
 
-Sitio estático: HTML, CSS, imágenes y fuentes locales. Sin React, hidratación, paquetes npm, build ni servicios de Framer. Los archivos assets/interactions.js y assets/mobile.js controlan las FAQ, los controles existentes y el menú móvil. assets/mobile.css adapta los componentes originales a pantallas pequeñas. assets/private-clients.css y assets/private-clients.js contienen únicamente PRIVATE CLIENTS y su validación local. PRIVATE CLIENTS vive en private-clients/index.html y su guía de servicios en private-clients/servicios/index.html; ambas rutas estáticas funcionan sin fallback SPA ni build. Las clases CSS generadas conservan su nombre para mantener el diseño; no ejecutan Framer.
+La carpeta final es:
 
-## GitHub Desktop
+`C:\Users\lrodr\OneDrive\Documentos\github gt3\Astradale`
 
-1. Abre GitHub Desktop.
-2. Selecciona **File > Add local repository**.
-3. Elige esta carpeta: C:\Users\lrodr\OneDrive\Documentos\github gt3\Astradale.
-4. Revisa los cambios. La entrada pública es **index.html**; **assets** contiene sus recursos.
-5. Escribe un resumen del cambio y pulsa **Commit to main** (o el nombre de tu rama actual).
-6. Pulsa **Publish repository** si es nuevo, o **Push origin** si ya está conectado. No se ha creado un commit ni enviado nada automáticamente.
+Los archivos públicos están listos. No se han creado commits ni enviado cambios a GitHub automáticamente.
 
-## GitHub Pages
+## Paso a paso
 
-1. Abre el repositorio en GitHub con **Repository > View on GitHub**.
-2. Entra en **Settings > Pages**.
-3. En **Source**, elige **Deploy from a branch**.
-4. Elige tu rama publicada y la carpeta **/ (root)**.
-5. Pulsa **Save**. Cuando GitHub termine, la URL aparecerá en esa pantalla.
+1. Abre **GitHub Desktop**.
+2. Selecciona el repositorio **Agency** (su carpeta local se llama Astradale). Si no aparece, usa **File → Add local repository** y elige la carpeta indicada arriba.
+3. En **Changes**, revisa las modificaciones. Verás archivos antiguos eliminados y los nuevos recursos de la web; `.git` y la conexión al repositorio se conservan.
+4. Escribe un resumen, por ejemplo: `Actualizar Rodrigo Cuahonte Agency y experiencia 3D`.
+5. Pulsa **Commit to main**.
+6. Pulsa **Push origin**.
+7. Abre **Repository → View on GitHub**.
+8. En GitHub entra en **Settings → Pages**.
+9. En **Build and deployment**, selecciona **Deploy from a branch**.
+10. Elige **main** y **/(root)**. Pulsa **Save** si todavía no estaba configurado así.
+11. Cuando termine el despliegue, abre el enlace que muestra GitHub Pages. Para este repositorio corresponde a `https://rodricgt3.github.io/Agency/`.
 
-Las rutas de recursos son relativas y admiten la subcarpeta de un repositorio de GitHub Pages. No es necesario instalar Node ni ejecutar comandos para publicar.
+El archivo `.nojekyll` permite servir los archivos estáticos directamente. `index.html` está en la raíz y los recursos se alojan dentro del mismo repositorio; no depende de Framer ni de un servidor Node en producción.
 
-## Archivos conservados
+## Si todavía ves una versión anterior
 
-- El HTML de AgencyIO queda como copia fuente y no es la entrada del sitio.
-- LOGO.png es el original sin cambios.
-- favicon.png es un recorte técnico del isotipo original, con sus proporciones conservadas.
-- Los estilos fueron extraídos manteniendo orden, reglas, breakpoints, fuentes y keyframes.
-- Las imágenes y fuentes extraídas se verificaron mediante SHA-256.
+Espera a que termine el despliegue en **Actions**. Después recarga con **Ctrl + F5**, o abre el enlace en una pestaña privada. El script y los estilos del Porsche usan versiones por contenido para evitar cargar un bundle anterior.
 
-## Información pendiente y límites
+## Qué se limpió
 
-- Confirmar correo, teléfono, dominio y perfiles sociales reales. Los enlaces sociales apuntan a Contacto para no enviar visitas a terceros.
-- El formulario de contacto existente carece de destino y continúa sin enviar mensajes. PRIVATE CLIENTS valida campos solo en el navegador; no envía ni almacena solicitudes. Para habilitarlo faltan un receptor HTTPS seguro y un aviso de privacidad real.
-- La captura SingleFile tenía los scripts vacíos. Se restauraron las cinco FAQ, el botón de volver al inicio y el acceso por teclado al adjunto con JavaScript local. Se añadió un menú móvil nativo reutilizando los enlaces originales. No se reconstruyen carruseles ni animaciones ausentes del original.
-- La capa móvil recupera 29 bloques ocultos de la captura y adapta sus rejillas. El escritorio desde 1440 px conserva sus dimensiones originales.
-- Se comprobaron 11 anchos entre 320 y 1440 px en Chrome con servidor local, además de controles en horizontal. Las cinco FAQ funcionan con clic y teclado. No se realizaron pruebas en teléfonos físicos ni Safari iOS real. VALIDATION.json recoge los resultados.
-- Se sustituyeron cifras, personas, premios, testimonio, precios y direcciones de demostración por contenido descriptivo. Las fotografías y mockups siguen siendo recursos de la plantilla, no evidencia de equipo, clientes o proyectos de ASTRADALE.
-- El logo completo se conserva en los metadatos sociales como recurso local. Navegación y footer usan el wordmark textual astradale.; no se alteraron contenedores para insertar el logo vertical.
+La carpeta final conserva páginas, imágenes y fuentes utilizadas, modelo optimizado, licencias, catálogos, scripts necesarios para mantenimiento, pruebas y documentación. Se retiraron plantillas antiguas de ChiliCode y recursos sin referencias. No contiene `node_modules`, capturas de pruebas, respaldos HTML ni el modelo original pesado.
+
+## Formularios
+
+Las solicitudes descargables deben compartirse por WhatsApp. No existe todavía un receptor automático. La publicación de la web no habilita por sí sola Firebase, recepción de correos, pagos o reservas.

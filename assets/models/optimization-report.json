@@ -1,0 +1,66 @@
+{
+  "source": "https://github.com/Rodricgt3/MODELOS3D/raw/refs/heads/main/2023_porsche_911_gt3_rs_2.7_carrera_tribute_992.glb",
+  "author": {
+    "author": "Ddiaz Design (https://sketchfab.com/ddiaz-design)",
+    "license": "CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)",
+    "source": "https://sketchfab.com/3d-models/2023-porsche-911-gt3-rs-27-carrera-tribute-992-f17a982d5d8a4d97baef4b00b51a4e9a",
+    "title": "2023 Porsche 911 GT3 RS 2.7 Carrera Tribute 992"
+  },
+  "original": {
+    "bytes": 20721972,
+    "meshes": 2660,
+    "primitives": 2660,
+    "triangles": 253890,
+    "materials": 23
+  },
+  "optimized": {
+    "bytes": 8183148,
+    "meshes": 25,
+    "primitives": 25,
+    "triangles": 253890,
+    "materials": 23
+  },
+  "texturesPreservedByteForByte": true,
+  "uniqueTextureHashes": [
+    "0b6ca0891f7381089cb7e824d8e5e7a76673b9120c31a170d8e840a236eae495",
+    "4b2a2e56cec58135b728187e726df980a9cf5c3501dcaeec892a391ebbc552dc",
+    "5c724c109178f7397eefdba7ca7347f0cb3a94db8b103fad17a72ed0abbc5ba9",
+    "64d49c33284bc064aeb433228a6236386bf80ce65bad3226e3ca92e6d79415f2",
+    "69cca2e6a008ba9752816c50212b36fd1aa57113e86fd99853699f95fc5da0a4",
+    "6a7cda5e0746bb6f41f94966134ddeffce5a57f8c0ef9e593f4bbf45fda5852b",
+    "6d0c247c40984c53c9b1c94e5ccc9aab20404ead1e95be4e5c7ceaf93ead6b26",
+    "86716ded32cf5c7165985c281cd3c43ccff0300bcd01d86c33dfc7534e11a7bf",
+    "8e4cf3e59b53aa3e666a91ba7671ca50cba3bef30c02078789ec019b87768f5a",
+    "8fb25773779d48b963a099b9b59d4e5a89c92f59da7d9cc782f5f49d071c0f92",
+    "9481950932176df2094b31c0f3b4b324bc109af0a693fa7f595b9932ade98feb",
+    "9d55d6fcd585efc22cb73a46275c7a018f3d454486c186f0277fbe6926f2981c",
+    "a01605194d85d5ffd6748f12df66a7c7b3c9606f9ddb6780eccac2dfbfcd7d9f",
+    "a97c173cade77cd7bd8ac65c037c11e132306ef0ea72cbcc7218c15f7553abc7",
+    "ab3a220a5f2040ddb357ae60179a675d5f1f97cf45a0d13aff6640de9dec44af",
+    "aba3019b9578d8056d7e7e15c7fbe378d11431d36399cbca11a2a75550beca63",
+    "b19fdfe822bd759ecfbbc0b015474974adfac2ba814bb52ef5393936e0117ae4",
+    "b8efa0eb85d36e4395b5aef4ecbe7a5225c27e4d6aa1f0b3cf5a0f8932f93a71",
+    "bf873fc3ae1132021d30cf66bc65db3ca5be5b136696ede3f449d819f12daa89",
+    "c0cdcafa40862a856e879a7bdfa6f780db29fbba9b0365cd0347a3e0a1dc3375",
+    "c2f9244ffae0e5c61916d654145215d67e2450df9c8ad09594db87f7c5f2b00a",
+    "ca89637fb9fed0b0128c89feb069c93abf5e953e4846333f05ef3cb8881f83b7",
+    "d24321c211d7b87511142a7490d6d3c2715fa38114b39796fb5c37af2650283a",
+    "d8601cf2c18f4fa4441641974f1c14f93bbc700c8d7caf1ba559c6bb13371949",
+    "dead683eb83ced88fa8473f6ce53a597cdfe867d4502f73c6f0ff51cbedd4e04",
+    "e320a944b0ba5a36b7a6eea361625c52154b93a9aa85e699dcaf1586ed62534d",
+    "e85886753dcfcc14d95a9ec2e5cafb2dd6b47c901cfe7201088952a25e37cb9b",
+    "ea5ec714983c1804078d51daa56865da8d1f015ffd46613ba345cb913a369942",
+    "f189c92ee8a2bf3f4fb0277163130040783849fd34409104e112902a90da4fe5",
+    "f435c5d5ac0ff84701419b1d370cff571f36ce5ef9ba333e44abd2cbfe1f1831"
+  ],
+  "geometrySimplified": false,
+  "quantizationApplied": false,
+  "steps": [
+    "dedup",
+    "flatten",
+    "join compatible materials",
+    "prune unused",
+    "reorder",
+    "lossless meshopt compression"
+  ]
+}

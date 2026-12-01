@@ -1,0 +1,20 @@
+#car-stage{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden;contain:strict}#car-stage[hidden]{display:none}#car-stage canvas{display:block;width:100%;height:100%;pointer-events:none}.car-control{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:50;max-width:calc(100% - 2rem);display:flex;align-items:center;gap:.7rem}.car-control button{font:600 .72rem/1.3 Inter,Arial,sans-serif;min-height:44px;padding:.6rem 1rem;border:1px solid #62665c;border-radius:2rem;background:#11140feb;color:#eeefeb;cursor:pointer}.car-control button[hidden]{display:none}.car-control button:focus-visible{outline:2px solid #bbff00;outline-offset:4px}.car-control [role=status]{font:.7rem/1.5 Inter,Arial,sans-serif;color:#ddd;max-width:24ch;background:#08090bd9;padding:.3rem .6rem;border-radius:.4rem}.car-control [role=status]:empty{display:none}.car3d-active .garage{isolation:auto}.car3d-active .garage::before,.car3d-active .garage-panels i{background-image:url(garage-empty.webp);animation:none}.car3d-active .garage-panels{visibility:hidden!important}.car3d-active .garage h1,.car3d-active .garage .caption{z-index:11}.car3d-active .experience .light-stage,.car3d-active .experience .orbit{isolation:auto}.car3d-active .experience :is(h2,h3,p,small,.choices,.offers>div,.questions details,.workbench,#contact>div,#contact>.button){position:relative;z-index:11}.car3d-active .service-view{position:relative;z-index:11}.car-model-credit{position:relative;z-index:11;font-size:.65rem;color:#9a9e96}.car-model-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}@media(max-width:720px){.car-control{right:.65rem;bottom:max(.65rem,env(safe-area-inset-bottom))}.car-control [role=status]{max-width:20ch}.car3d-active .garage::after{display:none}}@media(prefers-reduced-motion:reduce){.garage::before,.garage::after{animation:none!important}}
+.car3d-active .garage{background-image:url(garage-empty.webp);background-repeat:no-repeat}.car3d-active .garage::before{display:none}
+@media(max-width:720px){.garage h1{top:29%}}
+.car3d-active .experience .light-field{z-index:0}.car3d-active footer>*{position:relative;z-index:11}
+@media(max-width:720px){
+  .garage{height:100svh;min-height:100svh;max-height:none}
+  .garage h1{top:max(6.7rem,13svh);padding:0 .6rem;font-size:clamp(1.95rem,8.3vw,3rem);line-height:1.02}
+  .car3d-active .garage{background-image:url(garage-mobile-vertical.webp);background-position:center;background-size:contain;background-color:#000}
+  .garage .caption{bottom:max(1.25rem,env(safe-area-inset-bottom));font-size:.6rem}
+  .car-control{bottom:max(.65rem,env(safe-area-inset-bottom))}
+  .car3d-active .garage .caption{bottom:max(2.4rem,env(safe-area-inset-bottom))}
+}
+.mobile-photo-car{display:none}
+@media(max-width:720px){
+  .garage{background-image:url(garage-mobile-vertical.webp);background-position:center;background-size:contain;background-repeat:no-repeat;background-color:#000}
+  .garage::before,.garage .garage-panels{display:none!important}
+  .garage .mobile-photo-car{display:block;position:absolute;left:50%;top:56%;width:48vw;max-width:250px;aspect-ratio:1.35;transform:translate(-50%,-50%);background:url(motor.webp) center 82%/365% auto no-repeat;pointer-events:none}
+  .car3d-active .garage .mobile-photo-car{display:none}
+  .garage .caption,.car3d-active .garage .caption{bottom:4.1rem;background:#000b;padding:.55rem .8rem;border-radius:1rem}
+}

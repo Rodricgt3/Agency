@@ -1,0 +1,19 @@
+{
+  "name": "rodrigo-cuahonte-agency",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node preview.cjs",
+    "optimize:car": "node scripts/optimize-car.mjs",
+    "build:car": "node scripts/build-car.mjs",
+    "test": "node scripts/verify-live.mjs && node scripts/verify-car.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0",
+    "three": "0.187.0"
+  }
+}

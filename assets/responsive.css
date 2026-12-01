@@ -1,0 +1,40 @@
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:0}
+img,video,canvas{max-width:100%}
+.site-nav{top:max(.65rem,env(safe-area-inset-top));max-width:calc(100% - max(2rem,env(safe-area-inset-left) + env(safe-area-inset-right)))}
+.site-nav nav{max-height:calc(100dvh - 7rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.experience :is(.statement,.selector,.offers>div),.fomo-grid,.form-grid,.quote-layout{min-width:0}
+.experience :is(p,h2,h3),.live :is(h1,h2,h3,p,output),.rc-footer{overflow-wrap:break-word}
+.car-control{right:max(.8rem,env(safe-area-inset-right));bottom:max(.8rem,env(safe-area-inset-bottom))}
+@media(max-width:720px){
+  .garage{height:100svh;height:100dvh;min-height:100svh;max-height:none}
+  .garage h1{top:max(calc(env(safe-area-inset-top) + 6.8rem),13dvh);font-size:clamp(1.8rem,.6rem + 5.8vw,3rem);padding-inline:max(.65rem,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .garage .caption,.car3d-active .garage .caption{bottom:max(4.4rem,calc(env(safe-area-inset-bottom) + 3.8rem));white-space:normal;width:max-content;max-width:calc(100% - 2rem);text-align:center}
+  .experience>section:not(.orbit),footer{padding-inline:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .site-nav nav{width:min(42rem,calc(100vw - 2rem));overscroll-behavior:contain}
+  .live .actions :is(button,a){white-space:normal;text-align:center}
+  .live :is(input,select,textarea){font-size:16px}
+}
+@media(max-width:360px){
+  .site-nav{gap:.5rem;padding-left:.6rem}
+  .site-nav .rc-logo{width:100px;height:72px}
+  .garage h1{font-size:clamp(1.65rem,8.1vw,1.9rem)}
+  .car-control button{font-size:.65rem;padding-inline:.75rem}
+  .quote-shortcut{font-size:.75rem;gap:.5rem;padding:.6rem .75rem}
+}
+@media(min-width:721px) and (max-width:1100px){
+  .experience .offers>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(orientation:landscape) and (max-height:600px){
+  .garage{height:100dvh;min-height:100svh;max-height:none;background-size:100% auto;background-position:center 78%}
+  .garage h1{top:max(6rem,22dvh);font-size:clamp(2rem,5.5vw,4.2rem)}
+  .site-nav .rc-logo{height:58px;width:100px}
+  .site-nav nav{max-height:calc(100dvh - 5.5rem - env(safe-area-inset-bottom));grid-template-columns:repeat(2,minmax(0,1fr))}
+  .garage .caption{bottom:1rem}
+  .car-control button{font-size:.65rem}
+}
+@media(min-aspect-ratio:21/9) and (min-width:1400px){
+  .garage{background-size:auto 115%;background-position:center bottom}
+  .garage h1{font-size:clamp(4rem,5.4vw,8rem)}
+  .experience .offers>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

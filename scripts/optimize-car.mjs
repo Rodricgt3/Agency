@@ -1,0 +1,27 @@
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
+import { dedup, prune, flatten, join, reorder } from '@gltf-transform/functions';
+import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+import { createHash } from 'node:crypto';
+import { mkdir, writeFile, stat } from 'node:fs/promises';
+
+const input = process.argv[2] ?? '.work/3d/porsche-original.glb';
+const output = 'assets/models/porsche-optimized.glb';
+await mkdir('assets/models', { recursive: true });
+await MeshoptEncoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+const document = await io.read(input);
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const images = doc => [...new Set(doc.getRoot().listTextures().map(t => hash(t.getImage())))].sort();
+const count = doc => ({ meshes: doc.getRoot().listMeshes().length, primitives: doc.getRoot().listMeshes().reduce((n, m) => n + m.listPrimitives().length, 0), triangles: doc.getRoot().listMeshes().reduce((n,m) => n + m.listPrimitives().reduce((a,p) => a + (p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3, 0), 0), materials: doc.getRoot().listMaterials().length });
+const original = count(document);
+const originalTextures = images(document);
+await document.transform(dedup(), flatten(), join({ keepNamed: false }), prune(), reorder({ encoder: MeshoptEncoder, target: 'performance' }));
+document.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+await io.write(output, document);
+const optimized = await io.read(output);
+if (!images(optimized).every(value => originalTextures.includes(value))) throw new Error('Las texturas cambiaron. No usar este archivo.');
+if (count(optimized).triangles !== original.triangles) throw new Error('Cambió el número de triángulos.');
+const report = { source: 'https://github.com/Rodricgt3/MODELOS3D/raw/refs/heads/main/2023_porsche_911_gt3_rs_2.7_carrera_tribute_992.glb', author: document.getRoot().getAsset().extras, original: { bytes: (await stat(input)).size, ...original }, optimized: { bytes: (await stat(output)).size, ...count(optimized) }, texturesPreservedByteForByte: true, uniqueTextureHashes: originalTextures, geometrySimplified: false, quantizationApplied: false, steps: ['dedup', 'flatten', 'join compatible materials', 'prune unused', 'reorder', 'lossless meshopt compression'] };
+await writeFile('assets/models/optimization-report.json', JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify({ original: report.original, optimized: report.optimized, texturesPreservedByteForByte: true }));

@@ -1,15 +1,26 @@
-# Fomo Effect
+# Rodrigo Cuahonte Agency
 
-- Inicio: index.html
-- Planes y módulos: planes/index.html
-- Private Clients: private-clients/index.html
-- Guía de servicios: private-clients/servicios/index.html
+Sitio estático en español de México, preparado para GitHub Pages desde la raíz del repositorio `Rodricgt3/Agency`.
 
-## Editar medios
+## Publicación
 
-1. Copia tus fotos WebP o AVIF y videos MP4 a assets/.
-2. Para el hero y el portafolio, busca el bloque correspondiente en index.html por #hero o #project. En imágenes que tengan srcset, actualiza tanto src como srcset para servir los archivos correctos en cada pantalla.
-3. Para la fotografía automotriz, reemplaza el bloque private-image-placeholder en private-clients/index.html por una etiqueta img con src="../assets/tu-foto.webp", alt descriptivo y dimensiones. La clase private-image-placeholder conserva el marco.
-4. Para reemplazar el logo, actualiza assets/fomo-effect-logo.png.
+Los archivos ya incluyen el bundle del Porsche 3D y todos los recursos necesarios. **No hay que instalar npm ni ejecutar un build para publicar.** Consulta [DEPLOY.md](DEPLOY.md) para los pasos con GitHub Desktop.
 
-Los enlaces de contacto usan el número de WhatsApp recuperado del sitio anterior. Los formularios locales requieren un receptor confirmado para activar el envío. El diagnóstico antiguo usaba una respuesta opaca que no permite verificar si se recibió.
+Entrada: `index.html`. Líneas comerciales: `private-clients/`, `web-leasing/` y `live-studio/`. Todas las rutas de navegación y recursos son relativas y soportan `/Agency/`.
+
+Para vista previa local con Node instalado: ejecutar `node preview.cjs` y abrir `http://127.0.0.1:4173/Agency/`. No abrir el HTML con doble clic: el modelo y los catálogos requieren HTTP.
+
+## Desarrollo opcional
+
+1. Ejecutar `npm ci`.
+2. Editar los archivos del proyecto.
+3. Si cambia `assets/car-scroll.source.js`, ejecutar `npm run build:car`.
+4. Verificar con `npm test` y `python scripts/verify-site.py`.
+
+`assets/orbit-design.css` y `assets/orbit-design.js` contienen el sistema visual compartido. El cotizador de LIVE STUDIO está en `live-studio/`, con catálogo centralizado en `catalog.mjs`. Consultar [DESIGN.md](DESIGN.md) y [ANIMACION-3D.md](ANIMACION-3D.md).
+
+## Solicitudes
+
+El proyecto no tiene receptor de formularios ni credenciales Firebase. LIVE STUDIO y WEB LEASING preparan archivos descargables para compartir por el contacto comercial existente. PRIVATE CLIENTS valida sus campos localmente. Ninguno confirma un envío que no exista. No se activan cobros ni suscripciones automáticas.
+
+Los créditos y la licencia declarada del modelo se conservan en `assets/models/README.md` y en el propio GLB.

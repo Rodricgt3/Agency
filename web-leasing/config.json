@@ -2,25 +2,25 @@
   "plans": {
     "start": {
       "name": "Web Start",
-      "monthly": 199,
+      "monthly": 320,
       "files": "250 MB",
       "traffic": "2 GB",
       "source": "Piquín",
       "included": [],
-      "hostingMonthly": null
+      "hostingMonthly": 79
     },
     "presence": {
       "name": "Web Presence",
-      "monthly": 399,
+      "monthly": 690,
       "files": "500 MB",
       "traffic": "5 GB",
       "source": "Jalapeño",
       "included": [],
-      "hostingMonthly": null
+      "hostingMonthly": 79
     },
     "business": {
       "name": "Web Business",
-      "monthly": 999,
+      "monthly": 1290,
       "files": "1 GB",
       "traffic": "10 GB",
       "source": "Reaper",
@@ -28,7 +28,7 @@
         "vitrina",
         "carrito"
       ],
-      "hostingMonthly": null
+      "hostingMonthly": 79
     }
   },
   "modules": {
@@ -96,28 +96,28 @@
       "extras": "Comisiones, licencias y requisitos del proveedor van por separado."
     },
     "app": {
-      "name": "Fomo App (PWA)",
+      "name": "RC App (PWA)",
       "price": 1200,
       "description": "Prepara una web instalable en navegadores compatibles.",
       "requirements": "Sitio HTTPS y configuración técnica compatible.",
       "extras": "Publicación en tiendas y funciones fuera de línea avanzadas se evalúan."
     },
     "publisher": {
-      "name": "Fomo Publisher",
+      "name": "RC Publisher",
       "price": 2450,
       "description": "Publica y edita entradas desde un panel.",
       "requirements": "Inicio de sesión y almacenamiento de contenidos.",
       "extras": "Cloud para autenticación, base de datos y archivos según el alcance."
     },
     "monitor": {
-      "name": "Fomo Monitor",
+      "name": "RC Monitor",
       "price": 3890,
       "description": "Centraliza registros y solicitudes en un panel.",
       "requirements": "Permisos, modelo de datos y control de acceso.",
       "extras": "Cloud para autenticación, base de datos y funciones según el alcance."
     },
     "inventory": {
-      "name": "Fomo Inventory",
+      "name": "RC Inventory",
       "price": 3980,
       "description": "Gestiona fichas e imágenes de inventario.",
       "requirements": "Modelo de inventario y acceso de administración.",
