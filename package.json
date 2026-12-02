@@ -6,7 +6,10 @@
     "preview": "node preview.cjs",
     "optimize:car": "node scripts/optimize-car.mjs",
     "build:car": "node scripts/build-car.mjs",
-    "test": "node scripts/verify-live.mjs && node scripts/verify-car.mjs"
+    "test": "node scripts/verify-live.mjs && node scripts/verify-car.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "prepare:pages": "npm run build && node scripts/prepare-pages.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
@@ -14,6 +17,16 @@
     "@gltf-transform/functions": "4.5.1",
     "esbuild": "0.28.2",
     "meshoptimizer": "1.3.0",
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.3.0"
+  },
+  "dependencies": {
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }
