@@ -221,3 +221,8 @@ footer nav[aria-label="Más páginas"]{grid-column:1/-1}
   .scroll-cue.at-end,body:has(.menu-button[aria-expanded="true"]) .scroll-cue{opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.topbar .main-menu,.scroll-cue{animation:none;transition:none}}
+@media (min-width:810px) and (max-width:970px){
+  .topbar{gap:12px}
+  .page-links{gap:12px}
+  .page-links a{font-size:12px}
+}

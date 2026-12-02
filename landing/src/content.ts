@@ -17,7 +17,7 @@ export const navigation = [
 ]
 
 export const services = [
-  { name: 'Edición de video', platforms: 'TikTok · YouTube · Instagram', icon: 4, perks: ['Reels, TikToks y Shorts', 'Edición de videos largos', 'Subtítulos y diseño sonoro'], cta: 'Cotizar edición' },
+  { name: 'Edición de video', platforms: 'TikTok · YouTube · Instagram', icon: 4, perks: ['Reels, TikToks y Shorts', 'Edición de videos largos', 'Subtítulos y diseño sonoro'], cta: 'Ver edición de video', href: './edicion-de-video/' },
   { name: 'Producción en vivo', platforms: 'Twitch · Kick', icon: 3, perks: ['Configuración de OBS', 'Overlays y escenas', 'Multistream y chat integrado'], cta: 'Cotizar live' },
   { name: 'Diseño web', platforms: 'Sitios para creadores', icon: 0, perks: ['Landing pages para creadores', 'Diseño adaptable a móvil', 'Integración de redes y contacto'], cta: 'Cotizar sitio' },
 ]
@@ -62,6 +62,7 @@ export const serviceScene = [
 ]
 
 export const agencyPages = [
+  { label: 'Edición de video', href: './edicion-de-video/' },
   { label: privateClients.name, href: privateClients.href },
   { label: 'Web Leasing', href: './web-leasing/' },
   { label: 'Live Studio', href: './live-studio/' },

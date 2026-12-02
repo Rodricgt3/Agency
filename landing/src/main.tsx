@@ -123,7 +123,7 @@ function App() {
             <h3>{service.name}</h3>
             <p>{service.platforms}</p>
             <ul>{service.perks.map((perk) => <li key={perk}>{perk}</li>)}</ul>
-            <a className="text-link" href="#contact">{service.cta}</a>
+            <a className="text-link" href={service.href ?? '#contact'}>{service.cta}</a>
           </article>)}
         </div>
         <div className="platforms"><span className="mono">Plataformas</span><div>{platforms.map((icon, index) => <div key={icon.name}><PlatformIcon index={index} /></div>)}</div></div>

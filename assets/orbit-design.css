@@ -49,3 +49,4 @@ footer,.rc-footer,.private-page-footer,.ps-footer{position:relative;display:grid
   .agency-scroll-cue.at-end,body:has(.site-nav details[open]) .agency-scroll-cue{opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.agency-scroll-cue{transition:none}}
+@media(max-width:970px){.site-nav .primary-links{display:none}.site-nav{grid-template-columns:1fr auto auto}}
