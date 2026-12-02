@@ -75,3 +75,19 @@
   }, { passive: true });
   updateBar();
 })();
+
+if (document.querySelector('.site-nav') && 'IntersectionObserver' in window) {
+  const cue = document.createElement('span');
+  cue.className = 'agency-scroll-cue';
+  cue.setAttribute('aria-hidden', 'true');
+  cue.append('Desliza para seguir ');
+  const arrow = document.createElement('span');
+  arrow.textContent = '↓';
+  cue.append(arrow);
+  const end = document.createElement('span');
+  end.className = 'agency-scroll-end';
+  end.setAttribute('aria-hidden', 'true');
+  document.body.append(cue, end);
+  const observer = new IntersectionObserver(([entry]) => cue.classList.toggle('at-end', entry.isIntersecting));
+  observer.observe(end);
+}

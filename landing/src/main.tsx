@@ -11,28 +11,69 @@ const logo = `${import.meta.env.BASE_URL}media/logo.png`
 
 function Navigation() {
   const [open, setOpen] = useState(false)
+  const header = useRef<HTMLElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (!open) return
-    const close = (event: KeyboardEvent) => {
+    const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
       setOpen(false)
       button.current?.focus()
     }
-    window.addEventListener('keydown', close)
-    return () => window.removeEventListener('keydown', close)
+    const closeOutside = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setOpen(false)
+    }
+    const close = () => setOpen(false)
+    window.addEventListener('keydown', closeOnEscape)
+    window.addEventListener('pointerdown', closeOutside)
+    window.addEventListener('pageshow', close)
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('pointerdown', closeOutside)
+      window.removeEventListener('pageshow', close)
+    }
   }, [open])
 
-  return <header className="topbar">
-    <a className="brand" href="#inicio" onClick={() => setOpen(false)}><img src={logo} alt={agency.name} /></a>
-    <button className="menu-button" type="button" ref={button} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
-      {open ? 'Cerrar' : 'Menú'}
-    </button>
-    <nav id="main-menu" className={open ? 'main-menu is-open' : 'main-menu'} aria-label="Principal">
-      {navigation.map(({ id, label }) => <a href={`#${id}`} key={id} onClick={() => setOpen(false)}>{label}</a>)}
+  return <header className="topbar" ref={header}>
+    <a className="brand" href="#inicio" aria-label={agency.name + ', inicio'} onClick={() => setOpen(false)}><img src={logo} alt="" /></a>
+    <nav className="page-links" aria-label="Páginas de la agencia">
+      {agencyPages.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
     </nav>
-    <a className="button header-cta" href="#contact">Hablemos</a>
+    <a className="button header-cta" href="#contact" onClick={() => setOpen(false)}>Hablemos</a>
+    <button className="menu-button" type="button" ref={button} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
+      {open ? 'Cerrar' : <><span className="menu-mobile-label">Menú</span><span className="menu-desktop-label">En esta página</span></>}
+    </button>
+    <nav id="main-menu" className="main-menu" hidden={!open} aria-label="Menú principal">
+      <div className="mobile-page-links">
+        <p className="mono">Páginas</p>
+        {agencyPages.map(({ href, label }) => <a href={href} key={href} onClick={() => setOpen(false)}>{label}</a>)}
+      </div>
+      <div>
+        <p className="mono">En esta página</p>
+        <a href="#inicio" onClick={() => setOpen(false)}>Inicio</a>
+        {navigation.map(({ id, label }) => <a href={`#${id}`} key={id} onClick={() => setOpen(false)}>{label}</a>)}
+        <a href="#preguntas" onClick={() => setOpen(false)}>Preguntas frecuentes</a>
+      </div>
+    </nav>
   </header>
+}
+
+function ScrollCue() {
+  const marker = useRef<HTMLSpanElement>(null)
+  const [atEnd, setAtEnd] = useState(false)
+  useEffect(() => {
+    const target = marker.current
+    if (!target) return
+    const observer = new IntersectionObserver(([entry]) => setAtEnd(entry.isIntersecting))
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
+  return <>
+    <span className={atEnd ? 'scroll-cue at-end' : 'scroll-cue'} aria-hidden="true">
+      Desliza para seguir <span>↓</span>
+    </span>
+    <span className="scroll-end" ref={marker} aria-hidden="true" />
+  </>
 }
 
 function App() {
@@ -85,6 +126,7 @@ function App() {
             <a className="text-link" href="#contact">{service.cta}</a>
           </article>)}
         </div>
+        <div className="platforms"><span className="mono">Plataformas</span><div>{platforms.map((icon, index) => <div key={icon.name}><PlatformIcon index={index} /></div>)}</div></div>
       </section>
       <ServiceScene />
       <Journey />
@@ -98,7 +140,6 @@ function App() {
           </article>)}
         </div>
         <a className="button private-link" href={privateClients.href}>{privateClients.cta}</a>
-        <div className="platforms"><span className="mono">Plataformas</span><div>{platforms.map((icon, index) => <div key={icon.name}><PlatformIcon index={index} /></div>)}</div></div>
       </section>
       <Ribbon />
       <section id="preguntas" className="questions section" aria-labelledby="questions-title">
@@ -112,9 +153,10 @@ function App() {
     <footer className="section">
       <div className="footer-brand"><a className="brand" href="#inicio"><img src={logo} alt={agency.name} /></a></div>
       <nav aria-label="Pie de página">{navigation.map(({ id, label }) => <a href={`#${id}`} key={id}>{label}</a>)}</nav>
-      <nav aria-label="Páginas de la agencia">{agencyPages.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}</nav>
+      <nav aria-label="Más páginas">{agencyPages.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}</nav>
       <small>© {new Date().getFullYear()} {agency.name}</small>
     </footer>
+    <ScrollCue />
   </>
 }
 

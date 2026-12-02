@@ -189,3 +189,35 @@ footer nav[aria-label="Páginas de la agencia"]{grid-column:1/-1}
 @media(max-width:809.98px){
   .platforms{flex-wrap:wrap}
 }
+
+html{scroll-padding-top:72px}
+.topbar{position:fixed;inset:0 0 auto;z-index:60;grid-template-columns:1fr auto auto auto;gap:clamp(12px,2vw,30px);padding:env(safe-area-inset-top) var(--gutter) 0;min-height:66px;background:#08090bef;border-bottom:1px solid #f6f8ee20;backdrop-filter:blur(14px)}
+.topbar .brand{height:65px}
+.page-links{display:flex;gap:clamp(14px,2vw,30px);align-items:center}
+.page-links a{display:flex;align-items:center;min-height:44px;white-space:nowrap;font-size:14px}
+.page-links a:hover{color:var(--accent)}
+.topbar .menu-button{display:inline-flex;background:#161718;border-color:#555;color:#f6f8ee}
+.menu-mobile-label,.mobile-page-links{display:none}
+.topbar .main-menu{position:absolute;display:grid;top:calc(100% + 8px);right:var(--gutter);left:auto;width:min(310px,calc(100vw - 2 * var(--gutter)));max-height:calc(100dvh - 86px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;background:#101012;border:1px solid #474745;border-radius:14px;padding:16px 20px;box-shadow:0 16px 42px #0008;animation:landing-menu-enter .2s ease-out both}
+.topbar .main-menu[hidden]{display:none}
+.main-menu a{display:flex;min-height:44px;align-items:center;padding:6px 0}
+.main-menu .mono{color:var(--accent);text-transform:uppercase;margin:2px 0 6px}
+@keyframes landing-menu-enter{from{opacity:0;transform:translateY(-6px)}}
+.services .platforms{border-color:#f6f8ee30}
+.scroll-cue{display:none}
+.scroll-end{display:block;height:1px}
+footer nav[aria-label="Más páginas"]{grid-column:1/-1}
+@media(max-width:809.98px){
+  html{scroll-padding-top:68px}
+  .topbar{grid-template-columns:1fr auto auto;gap:8px}
+  .topbar .brand{height:58px}
+  .topbar .header-cta{display:inline-flex}
+  .topbar :is(.header-cta,.menu-button){padding-inline:12px}
+  .page-links,.menu-desktop-label{display:none}
+  .menu-mobile-label,.mobile-page-links{display:block}
+  .topbar .main-menu{inset-inline:var(--gutter);width:auto;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .scroll-cue{position:fixed;z-index:25;right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:20px;background:#0b0c0bde;color:#fff;font-size:12px;opacity:.58;pointer-events:none;transition:opacity .2s ease}
+  .scroll-cue span{font-size:16px;line-height:1}
+  .scroll-cue.at-end,body:has(.menu-button[aria-expanded="true"]) .scroll-cue{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.topbar .main-menu,.scroll-cue{animation:none;transition:none}}

@@ -35,3 +35,17 @@ footer,.rc-footer,.private-page-footer,.ps-footer{position:relative;display:grid
 ::view-transition-new(root){animation:page-in .24s ease-out both}
 @keyframes page-out{to{opacity:0}}
 @keyframes page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Keep site destinations separate from links within the current service. */
+.site-nav nav[aria-label="Menú principal"]{width:min(34rem,calc(100vw - 2 * var(--rc-gutter)));grid-template-columns:repeat(2,minmax(0,1fr))}
+.site-nav nav[aria-label="Menú principal"]>div+div{border-left:1px solid var(--rc-line);padding-left:1rem}
+.agency-scroll-cue{display:none}
+.agency-scroll-end{display:block;height:1px}
+@media(max-width:809.98px){
+  .site-nav .primary-links{display:none}
+  .site-nav nav[aria-label="Menú principal"]{width:auto;inset-inline:1rem}
+  .agency-scroll-cue{position:fixed;z-index:25;right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:20px;background:#0b0c0bde;color:#fff;font:12px/1.4 'RC Sans',Arial,sans-serif;opacity:.58;pointer-events:none;transition:opacity .2s ease}
+  .agency-scroll-cue span{font-size:16px;line-height:1}
+  .agency-scroll-cue.at-end,body:has(.site-nav details[open]) .agency-scroll-cue{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.agency-scroll-cue{transition:none}}

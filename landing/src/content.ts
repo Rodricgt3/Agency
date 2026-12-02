@@ -3,7 +3,7 @@ export const agency = {
   headline: ['Para quienes rechazan', 'lo ordinario.'],
   description: 'Edición de video, producción en vivo y sitios web para creadores.',
   introTitle: 'Dale forma a lo que quieres lanzar.',
-  intro: 'Trabajamos contigo para definir cómo se ve tu proyecto, dónde vive y qué necesita para salir al aire.',
+  intro: 'Editamos video para redes, producimos transmisiones en vivo y diseñamos sitios web para creadores. Con Private Clients, también creamos contenido automotriz y dirigimos marcas personales.',
   ribbonCaption: 'Cada formato tiene su ritmo. Encuentra el que le queda a tu proyecto.',
   trust: 'Confiado por +10 creadores de contenido',
   contact: 'https://wa.me/525574123521',
@@ -66,7 +66,6 @@ export const agencyPages = [
   { label: 'Web Leasing', href: './web-leasing/' },
   { label: 'Live Studio', href: './live-studio/' },
   { label: 'Planes', href: './planes/' },
-  { label: 'Preguntas frecuentes', href: '#preguntas' },
 ]
 
 export const questions = [
