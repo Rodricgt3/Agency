@@ -167,7 +167,7 @@ for (const choice of choices) {
 
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
   sketch.addEventListener('pointermove', (event) => {
-    if (event.pointerType !== 'mouse' || drawing) return
+    if (event.pointerType !== 'mouse' || drawing || stage.dataset.guide !== 'on') return
     const bounds = sketch.getBoundingClientRect()
     stage.style.setProperty('--yaw', `${(event.clientX / bounds.width - bounds.left / bounds.width - .5) * 16}deg`)
     stage.style.setProperty('--pitch', `${(.5 - (event.clientY - bounds.top) / bounds.height) * 10}deg`)
