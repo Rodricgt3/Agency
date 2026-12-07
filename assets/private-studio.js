@@ -137,7 +137,7 @@ save.addEventListener('click', () => {
   const background = document.createElementNS(namespace, 'rect')
   background.setAttribute('width', '800')
   background.setAttribute('height', '500')
-  background.setAttribute('fill', '#fffefb')
+  background.setAttribute('fill', '#f2f2f0')
   copy.prepend(background)
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }))
   const link = document.createElement('a')
@@ -156,7 +156,7 @@ for (const choice of choices) {
     stage.dataset.scene = choice.dataset.scene
     stage.dataset.guide = 'on'
     document.querySelector('#pc-guide').setAttribute('aria-pressed', 'true')
-    document.querySelector('#pc-title-stamp').style.background = { night: '#cced81', motion: '#f5b384', collection: '#b6cff8' }[choice.dataset.scene]
+    document.querySelector('#pc-title-stamp').style.background = { night: 'var(--editorial-accent)', motion: '#f5b384', collection: '#b6cff8' }[choice.dataset.scene]
     document.querySelector('#pc-board-style').textContent = choice.value
     document.querySelector('#pc-style-caption').textContent = choice.dataset.caption
     const url = new URL(originalContact)
