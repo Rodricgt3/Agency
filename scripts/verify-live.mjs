@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { products, product, version } from '../assets/js/catalog.js';
-import { addSelection, estimate, migrate, newProject, restore, selection } from '../assets/js/project.js';
+import { addSelection, estimate, migrate, newProject, quoteAmounts, replaceLiveCare, restore, selection } from '../assets/js/project.js';
+import { quoteIntent } from "../assets/js/intent.js";
+
 
 assert.equal(products.filter(p => p.division === 'live' && p.id.startsWith('live-addon-')).length, 14);
 assert.equal(products.filter(p => p.category === 'Web Mods').length, 13);
@@ -44,3 +46,39 @@ assert.equal(product('care-basic').active,false);
 assert.equal(version, product('video-starter').version);
 assert.equal(estimate([]).totals.initial,0);
 console.log('Catálogo, importes, recurrencias, partidas incluidas y pendientes, migración y proyectos independientes: OK');
+
+for (const [plan, first, after] of [['start',32000,39900],['presence',69000,76900],['business',129000,136900]]) {
+  const rent = newProject();
+  ['web-'+plan,'web-hosting'].forEach(id=>addSelection(rent,id));
+  const result = estimate(rent.lines);
+  assert.equal(result.base.firstMonth,first);
+  assert.equal(result.base.monthly,after);
+  assert(result.rows[1].covered);
+}
+
+const mixed = newProject();
+['web-start','video-starter','private-essential','operator-2','cloud-database','cloud-site-files'].forEach(id=>addSelection(mixed,id));
+quote = estimate(mixed.lines);
+assert.equal(quote.base.initial,77900);
+assert.equal(quote.review.initial,249900);
+assert.equal(quote.totals.initial,327800);
+assert.equal(quote.base.monthly,39900);
+assert(quoteAmounts(quote).some(([label, amount]) => label === 'Total inicial estimado con revisión' && amount === 327800));
+assert.equal(quote.rows.filter(row=>row.amount === null).length,2);
+
+const broadcast = newProject();
+['live-pro','live-addon-obs','care-pro'].forEach(id=>addSelection(broadcast,id));
+assert.equal(estimate(broadcast.lines).base.once,189900);
+replaceLiveCare(broadcast,'care-partner');
+assert.deepEqual(broadcast.lines.filter(line=>line.id.startsWith('care-')).map(line=>line.id),['care-partner']);
+assert.equal(estimate(broadcast.lines).base.monthly,189900);
+for (const [query,id] of [
+  ['tipo=cloud&recurso=Base+de+datos','cloud-database'],
+  ['tipo=cloud&recurso=Archivos+del+sitio','cloud-site-files'],
+  ['tipo=adquisicion','web-buyout'],
+  ['tipo=mantenimiento&recurso=standard','maintenance-standard'],
+  ['tipo=cloud&recurso=desconocido',undefined],
+  ['tipo=desconocido',undefined],
+  ['',undefined]
+]) assert.equal(quoteIntent(new URLSearchParams(query))?.id,id);
+console.log('Intenciones de cotización, hosting consolidado, base y revisión por separado y reemplazo de Live Care: OK');

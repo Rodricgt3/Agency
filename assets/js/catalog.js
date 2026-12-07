@@ -374,6 +374,18 @@ add('web', 'Alojamiento', 'web-leasing/cloud/', 'web-hosting', 'Alojamiento bás
   'Primer mes incluido con nuevos contratos de renta. Dominio, licencias y ampliaciones se cotizan aparte.');
 add('web', 'Alojamiento', 'web-leasing/cloud/', 'web-cloud', 'RC Cloud', null, 'quote',
   'Alojamiento, almacenamiento y recursos administrados para sitios y aplicaciones.');
+export const cloudResources = {
+  'site-files': 'Archivos del sitio',
+  transfer: 'Transferencia mensual',
+  database: 'Base de datos',
+  'user-files': 'Archivos de usuarios',
+  auth: 'Autenticación',
+  functions: 'Funciones backend'
+};
+for (const [id, resource] of Object.entries(cloudResources)) {
+  add('web', 'Alojamiento', 'web-leasing/cloud/', 'cloud-' + id, 'RC Cloud · ' + resource, null, 'quote',
+    'La capacidad, compatibilidad y tarifa se revisan en la propuesta.', {resource});
+}
 for (const [id, name, price, description] of [
   ['landing', 'Landing page', 1899, 'Una página enfocada en presentar una oferta o captar consultas.'],
   ['site', 'Sitio web profesional', 5899, 'Desarrollo de un sitio nuevo con varias secciones.'],
@@ -485,6 +497,7 @@ export const money = cents => new Intl.NumberFormat('es-MX',{
 }).format(cents / 100) + ' MXN';
 export function priceLabel(item) {
   if (item.cents === null) return 'Solicitar cotización';
-  return (item.type === 'from' ? 'Desde ' : '') + money(item.cents) + (item.period ? ' / ' + item.period : '');
+  return (item.type === 'from' ? 'Desde ' : '') + money(item.cents) + (item.period ? ' / ' + item.period : '') +
+    (item.review || item.dependencies.length ? ' · sujeto a revisión' : '');
 }
 export const hostingCents = product('web-hosting').cents;

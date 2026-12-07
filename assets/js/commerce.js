@@ -1,6 +1,7 @@
-import { divisions, hostingCents, money, priceLabel, product, products, version } from './catalog.js';
-import { addSelection, estimate, migrate, newProject, restore, storageKey } from './project.js';
+import { hostingCents, money, priceLabel, product, products, version } from './catalog.js';
+import { addSelection, estimate, linePrice, migrate, newProject, quoteAmounts, replaceLiveCare, restore, storageKey } from './project.js';
 import { mountRequest } from './request.js';
+import { quoteIntent } from './intent.js';
 
 const root = new URL('../../', import.meta.url);
 const projectUrl = new URL('mi-proyecto/', root);
@@ -59,13 +60,7 @@ document.addEventListener('click', event => {
 
 function totalsView(quote) {
   const list = element('dl','',{class:'project-totals'});
-  for (const [label, value] of [
-    ['Pago único',quote.totals.once],['Primer mes',quote.totals.firstMonth],
-    ['Anualidades',quote.totals.annual],['Soporte por hora',quote.totals.hourly],
-    ['Total inicial conocido',quote.totals.initial],['Mensualidad posterior conocida',quote.totals.monthly]
-  ]) {
-    if (value || label.startsWith('Total')) list.append(element('dt',label),element('dd',value ? money(value) : 'Sin importes conocidos'));
-  }
+  for (const [label, value] of quoteAmounts(quote)) list.append(element('dt',label),element('dd',money(value)));
   return list;
 }
 
@@ -78,7 +73,7 @@ function drawCart() {
   const projects = element('select','',{'aria-label':'Proyecto activo'});
   for (const p of state.projects) projects.append(element('option',p.name,{value:p.id}));
   projects.value = state.active;
-  projects.onchange = () => { state.active = projects.value; save(); render(); cart.querySelector('select').focus(); };
+  projects.onchange = () => { state.active = projects.value; save(); render(); cart.querySelector('.project-management summary').focus(); };
   const name = element('input','',{maxlength:60,placeholder:'Nombre para un nuevo proyecto','aria-label':'Nombre para un nuevo proyecto'});
   const projectForm = element('form','',{class:'project-switch'});
   const create = element('button','Crear proyecto',{type:'submit'});
@@ -90,25 +85,29 @@ function drawCart() {
     state.active = project.id;
     save();
     render();
-    cart.querySelector('select').focus();
+    cart.querySelector('.project-management summary').focus();
   };
-  cart.append(projects,projectForm);
+  const management = element('details','',{class:'project-management'});
+  management.append(element('summary','Gestionar proyectos · '+project.name),projects,projectForm);
   if (!quote.rows.length) {
     cart.append(element('p','Tu proyecto está vacío.'));
-    for (const [path, division] of Object.entries({'web-leasing/':'web','edicion-de-video/':'video','live-studio/':'live','private-clients/':'private'})) {
-      cart.append(link(divisions[division],new URL(path,root).href),document.createTextNode(' · '));
-    }
+    cart.append(link('Explorar servicios',new URL('#opciones',root).href),management);
     return;
   }
   const list = element('ul','',{class:'project-lines'});
   for (const row of quote.rows) {
     const {line,item,covered,count,unavailable} = row;
     const li = element('li');
-    li.append(element('strong',item?.name ?? 'Servicio descontinuado'));
+    li.append(element('strong',item?.name ?? 'Servicio descontinuado',{tabindex:'-1'}));
     li.append(element('p',unavailable ? item?.description ?? 'Retira esta partida para continuar.' :
-      covered ? 'Incluido en otra partida de este proyecto.' :
-      row.potential ? 'Inclusión pendiente de confirmar con el alcance.' :
-      priceLabel(item) + (row.coveredCount ? ' · '+row.coveredCount+' incluida(s)' : '') + (row.pending ? ' · sujeto a revisión' : '')));
+      linePrice(row)));
+    if (item?.hosting) li.append(element('p','Primer mes: '+money(item.cents)+' · Meses posteriores: '+money(item.cents+hostingCents)+' al mes con alojamiento.'));
+    if (line.id === 'care-pro') li.append(action('Cambiar a Live Partner',() => {
+      replaceLiveCare(project,'care-partner');
+      save(); render();
+      cart.querySelector('.project-lines strong')?.focus();
+      announce('Live Partner sustituye a Live Care Pro.');
+    }));
     if (item?.dependencies.length) li.append(element('p',item.dependencies.join('. ')));
     if (item?.active) li.append(link('Ver qué incluye',url(item)),document.createTextNode(' '));
     if (line.id === 'care-basic') li.append(action('Añadir Live Care Pro',() => add('care-pro')));
@@ -125,7 +124,7 @@ function drawCart() {
     }
     li.append(action('Quitar',() => {
       project.lines = project.lines.filter(value => value !== line);
-      save(); render(); cart.querySelector('select').focus();
+      save(); render(); (cart.querySelector('.project-lines button') ?? cart.querySelector('a'))?.focus();
     }));
     list.append(li);
   }
@@ -145,8 +144,10 @@ function drawCart() {
       request.querySelector('h2')?.focus();
     });
     next.id = 'continuar-solicitud';
+    next.className = 'flow-primary';
     cart.append(next);
   }
+  cart.append(management);
 }
 
 function render() {
@@ -162,10 +163,13 @@ function render() {
   }
 }
 
-for (const node of document.querySelectorAll('[data-price]')) {
-  const item = product(node.dataset.price);
-  if (item) node.textContent = priceLabel(item);
+function hydratePrices() {
+  for (const node of document.querySelectorAll('[data-price]')) {
+    const item = product(node.dataset.price);
+    if (item) node.textContent = priceLabel(item);
+  }
 }
+hydratePrices();
 for (const node of document.querySelectorAll("[data-first-month]")) {
   const item = product(node.dataset.firstMonth);
   if (item) node.textContent = money(item.cents);
@@ -194,7 +198,45 @@ if (landing) {
     const anchor = landing.querySelector('[data-project-link]');
     if (!anchor) return;
     observer.disconnect();
+    hydratePrices();
     render();
   });
   observer.observe(landing,{childList:true,subtree:true});
+}
+
+const intentPanel = document.querySelector('[data-quote-intent]');
+if (intentPanel) {
+  const intent = quoteIntent(new URLSearchParams(location.search));
+  const heading = document.querySelector('#contenido h1');
+  if (intent) {
+    heading.textContent = intent.name;
+    intentPanel.replaceChildren(
+      element('p',intent.description),
+      element('p',priceLabel(intent)),
+      action('Añadir y revisar mi solicitud',() => {
+        add(intent.id);
+        if (active().lines.some(line => line.id === intent.id)) location.assign(projectUrl.href);
+      })
+    );
+    intentPanel.querySelector('button').className = 'flow-primary';
+  } else {
+    const picker = element('select','',{'aria-label':'Servicio web'});
+    const categories = ['Renta','Desarrollo y compra','Adquisición','Mantenimiento','Alojamiento','Web Mods'];
+    picker.append(element('option','Selecciona un servicio',{value:''}));
+    for (const category of categories) {
+      const group = element('optgroup','',{label:category});
+      for (const item of products.filter(p=>p.active && p.division === 'web' && p.category === category)) {
+        group.append(element('option',item.name,{value:item.id}));
+      }
+      picker.append(group);
+    }
+    const submit = action('Añadir y revisar mi solicitud',()=>{
+      if (!picker.reportValidity()) return;
+      add(picker.value);
+      if (active().lines.some(line=>line.id===picker.value)) location.assign(projectUrl.href);
+    });
+    submit.className = 'flow-primary';
+    picker.required = true;
+    intentPanel.replaceChildren(element('p','Elige el servicio que quieres cotizar.'),picker,submit);
+  }
 }

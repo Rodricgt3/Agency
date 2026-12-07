@@ -53,3 +53,40 @@
   padding: 1rem;
   border-bottom: 1px solid currentColor;
 }
+.flow-primary, .project-page button.flow-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .55rem .85rem;
+  border: 1px solid #bbff00;
+  border-radius: 2rem;
+  background: #bbff00;
+  color: #101307;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.flow-primary:focus-visible, .flow-external:focus-visible { outline: 2px solid #bbff00; outline-offset: 3px; }
+.flow-external { display: inline-block; margin: .5rem; text-decoration: underline; }
+.decision-panel { width: min(72rem, calc(100% - 2rem)); margin: 2rem auto; scroll-margin-top: 6rem; }
+.decision-panel h2 { margin-bottom: 1rem; }
+.decision-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap: 1rem; }
+.decision-grid article { border-top: 1px solid #555; padding: .8rem 0; }
+.decision-grid article p { margin-block: .45rem; }
+.project-management { margin-top: 2rem; }
+.project-management summary { margin-bottom: .75rem; cursor: pointer; }
+.project-totals { grid-template-columns: minmax(0,1fr) auto; }
+.project-page fieldset, .project-page textarea { min-inline-size: 0; max-inline-size: 100%; }
+.service-intent select { display: block; max-width: 100%; margin: 1rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root){animation:page-out .16s ease-out both}
+::view-transition-new(root){animation:page-in .24s ease-out both}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

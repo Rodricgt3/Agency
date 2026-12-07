@@ -30,11 +30,6 @@ footer,.rc-footer,.private-page-footer,.ps-footer{position:relative;display:grid
 @media(orientation:landscape) and (max-height:600px){.site-nav{min-height:62px}.site-nav .rc-logo{height:52px}.garage{min-height:390px;height:100dvh}.hero-topline{top:76px}.garage h1{top:25%;font-size:clamp(2.4rem,6vw,5.5rem)}.hero-description{font-size:.8rem;bottom:1.5rem}.garage .caption,.car3d-active .garage .caption{bottom:1.5rem}.experience .statement,.experience .orbit,.experience .selector,.experience .landmark{min-height:600px}.site-nav nav{max-height:calc(100dvh - 5rem)}}
 @media(max-width:760px){.garage{background-image:linear-gradient(#08090bb3,#08090bc4),url(garage-mobile-vertical.webp)!important;background-size:contain;background-position:center;background-repeat:no-repeat}.garage .mobile-photo-car{display:none!important}}
 @media(max-width:760px){.garage{min-height:100svh}}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:page-out .16s ease-out both}
-::view-transition-new(root){animation:page-in .24s ease-out both}
-@keyframes page-out{to{opacity:0}}
-@keyframes page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* Keep site destinations separate from links within the current service. */
 .site-nav nav[aria-label="Menú principal"]{width:min(34rem,calc(100vw - 2 * var(--rc-gutter)));grid-template-columns:repeat(2,minmax(0,1fr))}

@@ -1,4 +1,4 @@
-import { product, version, hostingCents } from './catalog.js';
+import { product, version, hostingCents, money, priceLabel } from './catalog.js';
 
 export const storageKey = 'rc-projects-v1';
 const makeId = () => globalThis.crypto?.randomUUID?.() ?? Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -54,6 +54,13 @@ export function addSelection(project, id, count = 1) {
   return `${item.name} se añadió a Mi Proyecto.`;
 }
 
+export function replaceLiveCare(project, id) {
+  if (!['care-pro', 'care-partner'].includes(id)) return;
+  project.lines = project.lines.filter(line => product(line.id)?.group !== 'live-care' && line.id !== 'care-basic');
+  addSelection(project, id);
+}
+
+const totalsTemplate = { initial: 0, monthly: 0, annual: 0, once: 0, firstMonth: 0, hourly: 0 };
 export function estimate(lines) {
   const included = new Set(lines.flatMap(line => product(line.id)?.includes ?? []));
   const coverage = new Map();
@@ -64,7 +71,9 @@ export function estimate(lines) {
     for (const id of item?.conditional ?? []) conditional.add(id);
   }
   const hasRent = lines.some(line => product(line.id)?.hosting);
-  const totals = { initial: 0, monthly: 0, annual: 0, once: 0, firstMonth: 0, hourly: 0 };
+  const totals = {...totalsTemplate};
+  const base = {...totalsTemplate};
+  const review = {...totalsTemplate};
   const rows = lines.map(line => {
     const item = product(line.id);
     const count = quantity(line.quantity, item);
@@ -72,29 +81,59 @@ export function estimate(lines) {
     const covered = coveredCount === count;
     const potential = conditional.has(line.id) && !covered;
     const amount = item?.active && !covered && !potential && item.cents !== null ? item.cents * (count - coveredCount) : null;
-    if (amount !== null) {
-      switch (item.type) {
-        case 'monthly':
-          totals.firstMonth += amount;
-          totals.monthly += amount + (item.hosting ? hostingCents : 0);
-          break;
-        case 'annual':
-          totals.annual += amount;
-          break;
-        case 'hourly':
-          totals.hourly += amount;
-          break;
-        default:
-          totals.once += amount;
-      }
-      totals.initial += amount;
-    }
     const unavailable = !item?.active;
+    const pending = !covered && (unavailable || potential || item.review || item.dependencies.length > 0);
+    if (amount !== null) {
+      for (const group of [totals, pending ? review : base]) {
+        switch (item.type) {
+          case 'monthly':
+            group.firstMonth += amount;
+            group.monthly += amount + (item.hosting ? hostingCents : 0);
+            break;
+          case 'annual':
+            group.annual += amount;
+            break;
+          case 'hourly':
+            group.hourly += amount;
+            break;
+          default:
+            group.once += amount;
+        }
+        group.initial += amount;
+      }
+    }
     return { line, item, covered, coveredCount, potential, amount, count, unavailable,
-      pending: !covered && (unavailable || potential || item.review || item.dependencies.length > 0),
+      pending,
       outdated: line.version !== version && !unavailable };
   });
-  return { rows, totals, hasRent };
+  return { rows, totals, base, review, hasRent };
+}
+
+export function quoteAmounts(quote) {
+  const labels = [
+    ['once','Pago único'], ['firstMonth','Primer mes'], ['monthly','Mensualidad posterior'],
+    ['annual','Anualidades'], ['hourly','Soporte por hora'], ['initial','Total inicial']
+  ];
+  return labels.flatMap(([key, label]) => {
+    if (!quote.totals[key]) return [];
+    const amounts = [[label + ' base', quote.base[key]]];
+    if (quote.review[key]) amounts.push(
+      [label + ' · importe sujeto a revisión', quote.review[key]],
+      [label + ' estimado con revisión', quote.totals[key]]
+    );
+    return amounts.filter(([,amount]) => amount > 0);
+  });
+}
+
+export function linePrice(row) {
+  const {item, covered, potential, count, amount, coveredCount} = row;
+  if (covered) return 'Incluido · cargo adicional '+money(0);
+  if (potential) return 'Inclusión pendiente de confirmar con el alcance.';
+  if (amount === null) return 'Cotización pendiente';
+  let text = priceLabel(item);
+  if (count > 1) text += ' por unidad · '+money(amount)+' por la partida';
+  if (coveredCount) text += ' · '+coveredCount+' incluida(s)';
+  return text;
 }
 
 export function migrate(project, web, live) {

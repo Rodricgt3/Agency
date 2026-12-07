@@ -9,6 +9,13 @@ import './site.css'
 
 const logo = `${import.meta.env.BASE_URL}media/logo.png`
 
+const goals = [
+  {title:'Quiero un sitio web', scope:'Renta mensual o compra.', route:'./web-leasing/#elige-servicio', price:'web-start'},
+  {title:'Quiero editar un video', scope:'Corto, YouTube o mensual.', route:'./edicion-de-video/#elige-servicio', price:'video-starter'},
+  {title:'Quiero transmitir en vivo', scope:'Configuración, soporte u operador.', route:'./live-studio/#elige-servicio', price:'live-starter'},
+  {title:'Quiero producir contenido automotriz', scope:'Sesión, Reels o dirección de marca.', route:'./private-clients/#elige-servicio', price:'private-essential'},
+]
+
 function Navigation() {
   const [open, setOpen] = useState(false)
   const header = useRef<HTMLElement>(null)
@@ -88,7 +95,7 @@ function App() {
     return () => cancelAnimationFrame(frame)
   }, [])
   return <>
-    <a href="#card" className="skip">Ir al contenido</a>
+    <a href="#opciones" className="skip">Ir al contenido</a>
     <Navigation />
     <main id="inicio">
       <span id="hero" className="anchor-alias" aria-hidden="true" />
@@ -100,6 +107,13 @@ function App() {
           <p className="mono trust">{agency.trust}</p>
           <h1 id="headline">{agency.headline.map((line) => <span key={line}>{line}</span>)}</h1>
         </motion.div>
+        <div id="opciones" className="hero-goals" aria-label="Elige tu objetivo">
+          {goals.map(goal => <a className="hero-goal" href={goal.route} key={goal.route}>
+            <strong>{goal.title}</strong>
+            <span>{goal.scope}</span>
+            <small>Desde <span data-price={goal.price}>cotización</span></small>
+          </a>)}
+        </div>
       </section>
       <section id="card" className="intro section">
         <span id="studio" className="anchor-alias" aria-hidden="true" />
@@ -108,7 +122,7 @@ function App() {
           <span className="mono">{agency.name}</span>
           <h2>{agency.introTitle}</h2>
           <p>{agency.intro}</p>
-          <a className="text-link" href="#features">Ver servicios</a>
+
         </div>
       </section>
       <section id="features" className="services section" aria-labelledby="services-title">
@@ -125,7 +139,7 @@ function App() {
             <h3>{service.name}</h3>
             <p>{service.platforms}</p>
             <ul>{service.perks.map((perk) => <li key={perk}>{perk}</li>)}</ul>
-            <a className="text-link" href={service.href ?? '#contact'}>{service.cta}</a>
+
           </article>)}
         </div>
         <div className="platforms"><span className="mono">Plataformas</span><div>{platforms.map((icon, index) => <div key={icon.name}><PlatformIcon index={index} /></div>)}</div></div>
