@@ -1,5 +1,5 @@
 import { divisions, money, version, whatsapp } from './catalog.js';
-import { element } from './commerce.js';
+import { element, totalsView } from './commerce.js';
 import { linePrice, quoteAmounts } from './project.js';
 
 const divisionFields = {
@@ -22,8 +22,9 @@ function field([label,type = 'text',required = false]) {
   return {label,wrap,input};
 }
 const button = label => element('button',label,{type:'button'});
-export function mountRequest(container, project, quote) {
-  const heading = element('h2','Datos de contacto',{tabindex:'-1'});
+export function mountRequest(container, project, quote, returnToCart) {
+  const heading = element('h1','Datos de contacto',{tabindex:'-1'});
+  const progress = element('p','',{class:'project-kicker request-progress'});
   const form = element('form');
   form.method = 'post';
   const details = [...new Set(quote.rows.flatMap(row => row.item?.active ? [row.item.division] : []))].map(division => ({
@@ -50,20 +51,21 @@ export function mountRequest(container, project, quote) {
     second.append(group);
   }
   second.append(optional);
-  const third = element('fieldset');
-  const summary = element('textarea','',{'aria-label':'Resumen de solicitud',readonly:'',rows:10});
+  const third = element('div','',{class:'request-review'});
+  const summary = element('section','',{'aria-label':'Resumen de solicitud',class:'request-overview'});
+  let summaryText = '';
   const check = element('input','',{type:'checkbox'});
-  const checkLabel = element('label');
+  const checkLabel = element('label','',{class:'request-consent'});
   checkLabel.append(check,document.createTextNode(' Acepto compartir estos datos con Rodrigo Cuahonte Agency para que revise mi solicitud y me contacte.'));
   check.required = true;
   const prepare = element('button','Preparar solicitud',{type:'submit'});
-  third.append(element('legend','Revisión y consentimiento'),summary,checkLabel,prepare);
+  third.append(summary,checkLabel);
   const back = button('Regresar');
   const next = button('Continuar');
   next.className = 'flow-primary';
   prepare.className = 'flow-primary';
-  const prepared = element('div');
-  const privacy = element('p','Los datos de este formulario se mantienen en esta página hasta que los compartas. Si eliges WhatsApp, revisa el destinatario antes de enviar. Evita contraseñas, claves de transmisión y enlaces privados.');
+  const prepared = element('div','',{class:'request-prepared'});
+  const privacy = element('p','Tus datos se mantienen en esta página hasta que decidas compartirlos.',{class:'project-subtitle'});
   const pages = [first,second,third,prepared];
   let step = 0;
   const reference = 'RC-' + (globalThis.crypto?.randomUUID?.().slice(0,8) ?? Date.now().toString(36)).toUpperCase();
@@ -71,7 +73,7 @@ export function mountRequest(container, project, quote) {
   const fieldsText = fields => fields.filter(f => f.input.value.trim()).map(f => f.label + ': ' + f.input.value.trim());
   function writeSummary() {
     const requestLines = quote.rows.map(row => '- '+row.item.name+' × '+row.count+' · '+linePrice(row));
-    summary.value = [
+    summaryText = [
       'Rodrigo Cuahonte Agency · '+reference,
       created.toLocaleString('es-MX',{timeZone:'America/Mexico_City'}),
       'Proyecto: '+project.name, 'Catálogo: '+version,'',...requestLines,'',
@@ -79,14 +81,43 @@ export function mountRequest(container, project, quote) {
       'Alcance, disponibilidad y costos externos sujetos a confirmación.','',...fieldsText([...contactFields,response]),
       ...details.flatMap(({division,fields})=>['',divisions[division],...fieldsText(fields)])
     ].join('\n');
+    const services = element('section','',{class:'request-services'});
+    const list = element('ul','',{class:'request-lines'});
+    for (const row of quote.rows) {
+      const entry = element('li');
+      entry.append(
+        element('strong',row.item.name + (row.count > 1 ? ' × '+row.count : '')),
+        element('span',linePrice(row))
+      );
+      list.append(entry);
+    }
+    services.append(element('h2','Servicios elegidos'),list);
+    const costs = totalsView(quote);
+    const grid = element('div','',{class:'project-layout'});
+    grid.append(services,costs);
+    const info = element('details','',{class:'request-details'});
+    info.append(element('summary','Ver datos de contacto y detalles'));
+    const data = element('dl');
+    const all = [...contactFields,response,...details.flatMap(({fields})=>fields)];
+    for (const {label,input} of all) {
+      if (input.value.trim()) data.append(element('dt',label),element('dd',input.value.trim()));
+    }
+    info.append(data);
+    summary.replaceChildren(
+      element('p',project.name + ' · ' + reference,{class:'project-subtitle'}),
+      grid,
+      info
+    );
   }
   function show() {
     pages.forEach((section,index) => {
       section.hidden = index !== step;
       section.querySelectorAll('input,select,textarea').forEach(input => input.disabled = section.hidden);
     });
-    heading.textContent = ['Datos de contacto','Información del proyecto','Resumen y consentimiento','Solicitud preparada'][step];
-    back.hidden = step === 0;
+    heading.textContent = ['Datos de contacto','Información del proyecto','Revisa tu solicitud','Solicitud preparada'][step];
+    progress.textContent = step < 3 ? 'Solicitud · Paso '+(step+1)+' de 3' : 'Solicitud · Pendiente de recepción';
+    back.textContent = step === 0 ? 'Volver a mi proyecto' : 'Regresar';
+    prepare.hidden = step !== 2;
     next.hidden = step >= 2;
     heading.focus();
   }
@@ -106,19 +137,25 @@ export function mountRequest(container, project, quote) {
     if (step === 2) writeSummary();
     show();
   };
-  back.onclick = () => { step--; if (step === 2) check.checked = false; show(); };
+  back.onclick = () => {
+    if (step === 0) { returnToCart(); return; }
+    step--;
+    if (step === 2) check.checked = false;
+    show();
+  };
   form.onsubmit = event => {
     event.preventDefault();
     if (step < 2) { next.click(); return; }
     if (step !== 2 || !form.reportValidity()) return;
-    const content = summary.value + '\n\nEstado: Solicitud preparada, pendiente de recepción.';
+    const content = summaryText + '\n\nEstado: Solicitud preparada, pendiente de recepción.';
     const copy = button('Copiar resumen');
     const copyStatus = element('p','',{role:'status'});
     const output = element('textarea','',{'aria-label':'Solicitud preparada',readonly:'',rows:10});
     output.value = content;
+    output.hidden = true;
     copy.onclick = async () => {
       try { await navigator.clipboard.writeText(content); copyStatus.textContent = 'Resumen copiado.'; }
-      catch { output.select(); copyStatus.textContent = 'Selecciona y copia el resumen con tu teclado.'; }
+      catch { output.hidden = false; output.select(); copyStatus.textContent = 'Selecciona y copia el resumen con tu teclado.'; }
     };
     const download = button('Descargar resumen');
     download.onclick = () => {
@@ -131,12 +168,14 @@ export function mountRequest(container, project, quote) {
     message.searchParams.set('text','Hola, quiero compartir mi solicitud '+reference+'.');
     prepared.replaceChildren(
       element('p','Pendiente de recepción. Copia o descarga el resumen, adjúntalo en WhatsApp y envíalo para que la agencia pueda revisarlo.'),
-      output, copy, download, element('a','Abrir WhatsApp',{class:'flow-external',href:message.href,target:'_blank',rel:'noopener noreferrer'}),copyStatus
+      summary.cloneNode(true), output, copy, download, element('a','Abrir WhatsApp',{class:'flow-external',href:message.href,target:'_blank',rel:'noopener noreferrer'}),copyStatus
     );
     step = 3;
     show();
   };
-  form.append(...pages,back,next);
-  container.replaceChildren(heading,privacy,form);
+  const actions = element('div','',{class:'request-actions'});
+  actions.append(back,next,prepare);
+  form.append(...pages,actions);
+  container.replaceChildren(progress,heading,privacy,form);
   show();
 }

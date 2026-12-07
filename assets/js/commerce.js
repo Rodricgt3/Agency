@@ -1,4 +1,4 @@
-import { hostingCents, money, priceLabel, product, products, version } from './catalog.js';
+import { divisions, hostingCents, money, priceLabel, product, products, version } from './catalog.js';
 import { addSelection, estimate, linePrice, migrate, newProject, quoteAmounts, replaceLiveCare, restore, storageKey } from './project.js';
 import { mountRequest } from './request.js';
 import { quoteIntent } from './intent.js';
@@ -58,10 +58,23 @@ document.addEventListener('click', event => {
   }
 });
 
-function totalsView(quote) {
+export function totalsView(quote) {
+  const panel = element('section','',{class:'project-summary','aria-label':'Desglose de precios'});
   const list = element('dl','',{class:'project-totals'});
-  for (const [label, value] of quoteAmounts(quote)) list.append(element('dt',label),element('dd',money(value)));
-  return list;
+  for (const [label, value] of quoteAmounts(quote)) {
+    if (label.startsWith('Total inicial')) continue;
+    const entry = element('div','',{class:label.includes('revisión') ? 'project-total-review' : ''});
+    entry.append(element('dt',label),element('dd',money(value)));
+    list.append(entry);
+  }
+  const initial = element('div','',{class:'project-summary-main'});
+  initial.append(element('span','Total inicial estimado'),element('strong',quote.totals.initial ? money(quote.totals.initial) : 'Por cotizar'));
+  if (quote.review.initial) initial.append(element('p',money(quote.base.initial)+' base · '+money(quote.review.initial)+' sujetos a revisión'));
+  if (quote.rows.some(row => row.pending && row.amount === null)) {
+    initial.append(element('p','Las partidas por cotizar se confirman en la propuesta.'));
+  }
+  panel.append(element('h2','Tu cotización'),initial,list);
+  return panel;
 }
 
 const cart = document.querySelector('[data-project-cart]');
@@ -69,7 +82,7 @@ const request = document.querySelector('[data-project-request]');
 function drawCart() {
   const project = active();
   const quote = estimate(project.lines);
-  cart.replaceChildren();
+  cart.replaceChildren(element('h1','Mi proyecto'),element('p',project.name,{class:'project-subtitle'}));
   const projects = element('select','',{'aria-label':'Proyecto activo'});
   for (const p of state.projects) projects.append(element('option',p.name,{value:p.id}));
   projects.value = state.active;
@@ -90,27 +103,36 @@ function drawCart() {
   const management = element('details','',{class:'project-management'});
   management.append(element('summary','Gestionar proyectos · '+project.name),projects,projectForm);
   if (!quote.rows.length) {
-    cart.append(element('p','Tu proyecto está vacío.'));
-    cart.append(link('Explorar servicios',new URL('#opciones',root).href),management);
+    const empty = element('section','',{class:'project-empty'});
+    const explore = link('Explorar servicios',new URL('#opciones',root).href);
+    explore.className = 'flow-primary';
+    empty.append(element('h2','Tu proyecto está vacío'),element('p','Elige servicios para ver aquí tu cotización.'),explore);
+    cart.append(empty,management);
     return;
   }
   const list = element('ul','',{class:'project-lines'});
   for (const row of quote.rows) {
-    const {line,item,covered,count,unavailable} = row;
+    const {line,item,count,unavailable} = row;
     const li = element('li');
-    li.append(element('strong',item?.name ?? 'Servicio descontinuado',{tabindex:'-1'}));
-    li.append(element('p',unavailable ? item?.description ?? 'Retira esta partida para continuar.' :
-      linePrice(row)));
-    if (item?.hosting) li.append(element('p','Primer mes: '+money(item.cents)+' · Meses posteriores: '+money(item.cents+hostingCents)+' al mes con alojamiento.'));
-    if (line.id === 'care-pro') li.append(action('Cambiar a Live Partner',() => {
+    const description = element('div','',{class:'project-line-info'});
+    const controls = element('div','',{class:'project-line-controls'});
+    if (item?.division) description.append(element('span',divisions[item.division],{class:'project-kicker'}));
+    description.append(element('strong',item?.name ?? 'Servicio descontinuado',{tabindex:'-1'}));
+    if (item?.hosting) {
+      description.append(element('p','Primer mes: '+money(item.cents)),
+        element('p','Después: '+money(item.cents+hostingCents)+' al mes con alojamiento.'));
+    } else {
+      description.append(element('p',unavailable ? item?.description ?? 'Retira esta partida para continuar.' : linePrice(row)));
+    }
+    if (line.id === 'care-pro') controls.append(action('Cambiar a Live Partner',() => {
       replaceLiveCare(project,'care-partner');
       save(); render();
       cart.querySelector('.project-lines strong')?.focus();
       announce('Live Partner sustituye a Live Care Pro.');
     }));
-    if (item?.dependencies.length) li.append(element('p',item.dependencies.join('. ')));
-    if (item?.active) li.append(link('Ver qué incluye',url(item)),document.createTextNode(' '));
-    if (line.id === 'care-basic') li.append(action('Añadir Live Care Pro',() => add('care-pro')));
+    if (item?.dependencies.length) description.append(element('p',item.dependencies.join('. ')));
+    if (item?.active) description.append(link('Ver qué incluye',url(item)));
+    if (line.id === 'care-basic') controls.append(action('Añadir Live Care Pro',() => add('care-pro')));
     if (item?.quantity) {
       const field = element('input','',{type:'number',min:1,max:99,value:count,'aria-label':'Cantidad de '+item.name});
       field.addEventListener('change',() => {
@@ -120,32 +142,47 @@ function drawCart() {
         render();
         Array.from(cart.querySelectorAll('input')).find(input => input.getAttribute('aria-label') === 'Cantidad de '+item.name)?.focus();
       });
-      li.append(field);
+      const label = element('label','Cantidad');
+      label.append(field);
+      controls.append(label);
     }
-    li.append(action('Quitar',() => {
+    controls.append(action('Quitar',() => {
       project.lines = project.lines.filter(value => value !== line);
       save(); render(); (cart.querySelector('.project-lines button') ?? cart.querySelector('a'))?.focus();
     }));
+    li.append(description,controls);
     list.append(li);
   }
-  cart.append(list,totalsView(quote));
-  if (quote.hasRent) cart.append(element('p','Alojamiento básico incluido el primer mes. Después '+money(hostingCents)+' al mes por sitio, ya reflejado arriba.'));
-  if (quote.rows.some(row => row.pending)) cart.append(element('p','Las partidas sujetas a revisión, las licencias y otros costos pendientes se confirman en la propuesta.'));
+  const grid = element('div','',{class:'project-layout'});
+  const selection = element('section','',{class:'project-selection','aria-label':'Servicios elegidos'});
+  selection.append(element('h2','Servicios elegidos'),list);
+  const sidebar = element('aside','',{class:'project-sidebar'});
+  sidebar.append(totalsView(quote));
+  grid.append(selection,sidebar);
+  cart.append(grid);
   if (quote.rows.some(row => row.outdated)) {
-    cart.append(element('p','El catálogo cambió desde que guardaste partidas. Revisa los precios actuales antes de continuar.'));
-    cart.append(action('Confirmar que revisé los precios',() => {
+    sidebar.append(element('p','El catálogo cambió desde que guardaste partidas. Revisa los precios actuales antes de continuar.'));
+    sidebar.append(action('Confirmar que revisé los precios',() => {
       for (const row of quote.rows) if (row.outdated) row.line.version = version;
       save(); render(); cart.querySelector('#continuar-solicitud')?.focus();
     }));
   } else if (quote.rows.some(row => row.item?.active && !row.covered) && !quote.rows.some(row => row.unavailable)) {
     const next = action('Continuar con mi solicitud',() => {
+      cart.hidden = true;
       request.hidden = false;
-      mountRequest(request, project, quote);
-      request.querySelector('h2')?.focus();
+      if (request.childElementCount) {
+        request.querySelector('h1')?.focus();
+        return;
+      }
+      mountRequest(request, project, quote, () => {
+        request.hidden = true;
+        cart.hidden = false;
+        next.focus();
+      });
     });
     next.id = 'continuar-solicitud';
     next.className = 'flow-primary';
-    cart.append(next);
+    sidebar.append(next);
   }
   cart.append(management);
 }
@@ -157,6 +194,7 @@ function render() {
     anchor.textContent = `Mi Proyecto (${count})`;
   }
   if (cart) {
+    cart.hidden = false;
     request.hidden = true;
     request.replaceChildren();
     drawCart();
