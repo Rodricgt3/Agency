@@ -39,7 +39,7 @@ function Navigation() {
     <nav className="page-links" aria-label="Páginas de la agencia">
       {agencyPages.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
     </nav>
-    <a className="button header-cta" href="#contact" onClick={() => setOpen(false)}>Hablemos</a>
+    <a className="button header-cta" data-project-link="" href="./mi-proyecto/" onClick={() => setOpen(false)}>Mi Proyecto</a>
     <button className="menu-button" type="button" ref={button} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
       {open ? 'Cerrar' : <><span className="menu-mobile-label">Menú</span><span className="menu-desktop-label">En esta página</span></>}
     </button>
@@ -47,6 +47,7 @@ function Navigation() {
       <div className="mobile-page-links">
         <p className="mono">Páginas</p>
         {agencyPages.map(({ href, label }) => <a href={href} key={href} onClick={() => setOpen(false)}>{label}</a>)}
+        <a data-project-link="" href="./mi-proyecto/">Mi Proyecto</a>
       </div>
       <div>
         <p className="mono">En esta página</p>

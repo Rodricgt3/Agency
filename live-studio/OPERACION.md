@@ -1,11 +1,7 @@
-# LIVE STUDIO
+# Operación comercial
 
-Sitio estático, sin receptor Firebase, credenciales, pagos ni servicios facturables configurados. El formulario descarga una solicitud JSON para entrega manual por el WhatsApp ya existente. Nunca confirma recepción, contratación o disponibilidad. No se almacenan datos personales en localStorage ni sessionStorage; sessionStorage guarda únicamente selección y cantidades. Los campos personales permanecen en memoria del documento al navegar por anclas. Recargar o abandonar la página puede perder esos campos.
+El catálogo común vive en `assets/js/catalog.js`. Actualiza su versión cuando cambien precios o condiciones. Las páginas públicas muestran las referencias del catálogo y Mi Proyecto recalcula cada partida en centavos. Las selecciones anteriores muestran una advertencia para revisar las tarifas vigentes.
 
-`catalog.mjs` centraliza precios, descripciones, paquetes, soporte y operación. `quote.mjs` calcula desde identificadores y cantidades validados, sin confiar en precios recibidos. Pro cubre una pantalla estática personalizada básica. El paquete de tres pantallas animadas cubre la pantalla de inicio y hasta dos composiciones animadas; cantidades superiores son piezas adicionales. Los servicios remotos de IRL se consideran sujetos al alcance aprobado y no se suman de nuevo. IRL no absorbe automáticamente Starter o Pro. Las mensualidades se presentan aparte del pago único.
+Mi Proyecto prepara una solicitud en el dispositivo. El visitante puede copiarla o descargarla y compartirla por el WhatsApp que ya figura en el sitio. La recepción y la disponibilidad se confirman manualmente. Los importes iniciales, mensuales y otros cargos conocidos se desglosan antes del envío. Las ampliaciones pendientes se revisan en una propuesta.
 
-Para editar el catálogo: modificar los datos de `scripts/build-live.py` y ejecutar `python scripts/build-live.py`. Esto genera el catálogo y el HTML informativo con precios consultables sin JavaScript. `scripts/live-form.html` contiene el formulario. No volver a ejecutar `scripts/rebrand.py`: es una migración aplicada una sola vez.
-
-Antes de habilitar recepción automática se necesita un destino autorizado y un aviso de privacidad revisado por el propietario. El servidor debe validar campos y permisos, limitar frecuencia y tamaño, recalcular con `estimate()` y su versión del catálogo, restringir acceso a datos personales y persistir antes de confirmar un folio. El archivo descargado no debe tratarse como cotización verificada por servidor. La política comercial y la información de privacidad requieren revisión antes de publicar.
-
-No hay versión oficial del símbolo aislado para favicon. Se conserva el logotipo íntegro local, sin redibujarlo ni usar la composición completa como favicon ilegible. Open Graph usa el recurso local: al desplegar debe comprobarse la resolución de URL por el rastreador; no se inventa un dominio oficial.
+Las pruebas del modelo comercial se ejecutan con `node scripts/verify-live.mjs`.

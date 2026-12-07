@@ -5,7 +5,7 @@ export const agency = {
   introTitle: 'Dale forma a lo que quieres lanzar.',
   intro: 'Editamos video para redes, producimos transmisiones en vivo y diseñamos sitios web para creadores. Con Private Clients, también creamos contenido automotriz y dirigimos marcas personales.',
   ribbonCaption: 'Cada formato tiene su ritmo. Encuentra el que le queda a tu proyecto.',
-  trust: 'Confiado por +10 creadores de contenido',
+  trust: 'Agencia creativa y tecnológica',
   contact: 'https://wa.me/525574123521',
 }
 
@@ -18,8 +18,8 @@ export const navigation = [
 
 export const services = [
   { name: 'Edición de video', platforms: 'TikTok · YouTube · Instagram', icon: 4, perks: ['Reels, TikToks y Shorts', 'Edición de videos largos', 'Subtítulos y diseño sonoro'], cta: 'Ver edición de video', href: './edicion-de-video/' },
-  { name: 'Producción en vivo', platforms: 'Twitch · Kick', icon: 3, perks: ['Configuración de OBS', 'Overlays y escenas', 'Multistream y chat integrado'], cta: 'Cotizar live' },
-  { name: 'Diseño web', platforms: 'Sitios para creadores', icon: 0, perks: ['Landing pages para creadores', 'Diseño adaptable a móvil', 'Integración de redes y contacto'], cta: 'Cotizar sitio' },
+  { name: 'Producción en vivo', platforms: 'Twitch · Kick', icon: 3, perks: ['Configuración de OBS', 'Overlays y escenas', 'Multistream y chat integrado'], cta: 'Cotizar live', href: './live-studio/' },
+  { name: 'Diseño web', platforms: 'Sitios para creadores', icon: 0, perks: ['Landing pages para creadores', 'Diseño adaptable a móvil', 'Integración de redes y contacto'], cta: 'Cotizar sitio', href: './web-leasing/#planes' },
 ]
 
 export const processTitle = 'De la idea al aire'
@@ -37,8 +37,8 @@ export const privateClients = {
   title: 'Tu estilo de vida. Tu identidad.',
   name: 'Private Clients',
   description: 'Fotografía, producción audiovisual y dirección creativa para propietarios de vehículos de lujo.',
-  href: './private-clients/',
-  cta: 'Conocer Private Clients',
+  href: './private-clients/#private-application',
+  cta: 'Aplicar a Private Clients',
   capabilities: [
     { title: 'Contenido automotriz', description: 'Sesiones editoriales y Reels cinematográficos que cuentan la historia de tu vehículo.' },
     { title: 'Dirección de marca personal', description: 'Identidad visual, narrativa y orientación creativa para tu perfil de Instagram.' },
@@ -62,9 +62,9 @@ export const serviceScene = [
 ]
 
 export const agencyPages = [
-  { label: 'Edición de video', href: './edicion-de-video/' },
+  { label: 'Video Studio', href: './edicion-de-video/' },
   { label: privateClients.name, href: privateClients.href },
-  { label: 'Web Leasing', href: './web-leasing/' },
+  { label: 'Web Studio', href: './web-leasing/' },
   { label: 'Live Studio', href: './live-studio/' },
   { label: 'Planes', href: './planes/' },
 ]

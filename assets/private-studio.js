@@ -148,8 +148,6 @@ save.addEventListener('click', () => {
 })
 
 const choices = document.querySelectorAll('[name="pc-style"]')
-const contact = document.querySelector('#private-application > .editorial-button')
-const originalContact = contact.getAttribute('href')
 for (const choice of choices) {
   choice.addEventListener('change', () => {
     if (!choice.checked) return
@@ -159,9 +157,6 @@ for (const choice of choices) {
     document.querySelector('#pc-title-stamp').style.background = { night: 'var(--editorial-accent)', motion: '#f5b384', collection: '#b6cff8' }[choice.dataset.scene]
     document.querySelector('#pc-board-style').textContent = choice.value
     document.querySelector('#pc-style-caption').textContent = choice.dataset.caption
-    const url = new URL(originalContact)
-    url.searchParams.set('text', `Hola, quiero consultar una colaboración con Private Clients. Me interesa el estilo «${choice.value}».`)
-    contact.href = url.href
   })
 }
 

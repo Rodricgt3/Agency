@@ -1,0 +1,55 @@
+[data-project-link] { white-space: nowrap; }
+.project-status:not(:empty) {
+  position: fixed;
+  z-index: 10001;
+  inset: auto 1rem 1rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin-inline: auto;
+  padding: .75rem 1rem;
+  background: #111;
+  color: #fff;
+  border: 1px solid #acff00;
+}
+.project-switch, .project-totals { margin-block: 1.25rem; }
+.project-lines { padding: 0; list-style: none; }
+.project-lines li { padding-block: 1rem; border-bottom: 1px solid #454545; }
+.project-lines input { width: 5em; }
+.project-totals { display: grid; grid-template-columns: 1fr auto; gap: .65rem 1rem; }
+.project-totals dd { margin: 0; text-align: end; }
+.project-page { min-height: 100vh; background: #090a09; color: #f5f5f5; }
+.project-page main { width: min(70ch, calc(100% - 2rem)); margin: auto; padding: 6rem 0 4rem; }
+.project-page fieldset { display: grid; gap: .8rem; border: 1px solid #454545; margin: 1rem 0; }
+.project-page label { display: block; }
+.project-page input:not([type=checkbox]), .project-page select, .project-page textarea {
+  display: block;
+  width: 100%;
+  background: #141514;
+  color: #fff;
+  padding: .55rem;
+  border: 1px solid #737373;
+  font: inherit;
+}
+.project-page button { margin: .35rem .5rem .35rem 0; cursor: pointer; }
+.project-page [hidden] { display: none !important; }
+.commerce-catalog article { scroll-margin-top: 7rem; }
+[data-project-add], .project-page button, [data-operator-add], #cotizacion button {
+  font: inherit;
+}
+[data-project-add]:not([class]), .project-page button, [data-operator-add], #cotizacion button {
+  min-height: 2.5rem;
+  padding: .45rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: .2rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+[data-project-add]:focus-visible, [data-project-link]:focus-visible, .project-page :focus-visible {
+  outline: 2px solid #bbff00;
+  outline-offset: 3px;
+}
+.commerce-catalog article {
+  padding: 1rem;
+  border-bottom: 1px solid currentColor;
+}
