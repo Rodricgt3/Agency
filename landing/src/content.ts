@@ -62,11 +62,10 @@ export const serviceScene = [
 ]
 
 export const agencyPages = [
-  { label: 'Video Studio', href: './edicion-de-video/' },
-  { label: privateClients.name, href: privateClients.href },
   { label: 'Web Studio', href: './web-leasing/' },
+  { label: 'Video Studio', href: './edicion-de-video/' },
   { label: 'Live Studio', href: './live-studio/' },
-  { label: 'Planes', href: './planes/' },
+  { label: privateClients.name, href: './private-clients/' },
 ]
 
 export const questions = [

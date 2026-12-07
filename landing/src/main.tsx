@@ -36,7 +36,7 @@ function Navigation() {
 
   return <header className="topbar" ref={header}>
     <a className="brand" href="#inicio" aria-label={agency.name + ', inicio'} onClick={() => setOpen(false)}><img src={logo} alt="" /></a>
-    <nav className="page-links" aria-label="Páginas de la agencia">
+    <nav className="page-links" aria-label="Divisiones de la agencia">
       {agencyPages.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
     </nav>
     <a className="button header-cta" data-project-link="" href="./mi-proyecto/" onClick={() => setOpen(false)}>Mi Proyecto</a>
@@ -54,6 +54,7 @@ function Navigation() {
         <a href="#inicio" onClick={() => setOpen(false)}>Inicio</a>
         {navigation.map(({ id, label }) => <a href={`#${id}`} key={id} onClick={() => setOpen(false)}>{label}</a>)}
         <a href="#preguntas" onClick={() => setOpen(false)}>Preguntas frecuentes</a>
+        <a href="./planes/" onClick={() => setOpen(false)}>Planes web</a>
       </div>
     </nav>
   </header>
@@ -154,7 +155,7 @@ function App() {
     <footer className="section">
       <div className="footer-brand"><a className="brand" href="#inicio"><img src={logo} alt={agency.name} /></a></div>
       <nav aria-label="Pie de página">{navigation.map(({ id, label }) => <a href={`#${id}`} key={id}>{label}</a>)}</nav>
-      <nav aria-label="Más páginas">{agencyPages.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}</nav>
+      <nav aria-label="Más páginas">{agencyPages.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}<a href="./planes/">Planes web</a></nav>
       <small>© {new Date().getFullYear()} {agency.name}</small>
     </footer>
     <ScrollCue />
